@@ -6,6 +6,8 @@
 
 key_file="$1"
 
+as_bool() { [ "$1" -eq 1 ] && echo true || echo false; }
+
 config_load netbird
 config_get mgmt_url connection management_url
 config_get_bool no_client_routes connection disable_client_routes 1
@@ -26,9 +28,9 @@ if [ ! -S /var/run/netbird.sock ]; then
 	done
 fi
 
-set -- up --management-url "$mgmt_url" --no-browser
-[ "$no_client_routes" -eq 1 ] && set -- "$@" --disable-client-routes
-[ "$no_dns" -eq 1 ] && set -- "$@" --disable-dns
+set -- up --management-url "$mgmt_url" --no-browser \
+	"--disable-client-routes=$(as_bool "$no_client_routes")" \
+	"--disable-dns=$(as_bool "$no_dns")"
 [ -n "$dns_resolver_address" ] && set -- "$@" --dns-resolver-address "$dns_resolver_address"
 [ -n "$key_file" ] && set -- "$@" --setup-key-file "$key_file"
 
