@@ -10,6 +10,7 @@ config_load netbird
 config_get mgmt_url connection management_url
 config_get_bool no_client_routes connection disable_client_routes 1
 config_get_bool no_dns connection disable_dns 1
+config_get dns_resolver_address connection dns_resolver_address
 
 if [ -z "$mgmt_url" ]; then
 	echo "netbird.connection.management_url is not set" >&2
@@ -28,6 +29,7 @@ fi
 set -- up --management-url "$mgmt_url" --no-browser
 [ "$no_client_routes" -eq 1 ] && set -- "$@" --disable-client-routes
 [ "$no_dns" -eq 1 ] && set -- "$@" --disable-dns
+[ -n "$dns_resolver_address" ] && set -- "$@" --dns-resolver-address "$dns_resolver_address"
 [ -n "$key_file" ] && set -- "$@" --setup-key-file "$key_file"
 
 exec /usr/bin/netbird "$@"
