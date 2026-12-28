@@ -3,7 +3,7 @@
 
 set -e
 
-NETBIRD_VERSION="0.85.2"
+NETBIRD_VERSION="0.86.0"
 ROUTER="${1:-root@192.168.8.1}"
 MGMT_URL="$2"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
